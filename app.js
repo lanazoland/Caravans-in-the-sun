@@ -11,18 +11,52 @@
   const state = {
     currency: "GBP",
     country: "All",
+    spainRegion: "All Regions",
     homeType: "All",
     maxPriceGbp: 200000,
     license: "All",
-    selectedParkId: DATA.parks[0]?.id || "saydo-manhattan",
+    teamFilter: "All",
+    selectedParkId: DATA.parks[0]?.id || "fuengirola-costa-del-sol",
     selectedHomeId: DATA.homes[0]?.id || "willerby-malton-2024",
     selectedPlotIndex: 1,
     shortlist: DATA.homes[0] ? [DATA.homes[0].id] : [],
     selectionBannerVisible: true,
     openFaqIndex: 0,
+    termsOpen: false,
     lightbox: { open: false, items: [], index: 0 },
     lastFocusEl: null
   };
+
+  function brandLogoSvg(sizeClass = "w-11 h-11") {
+    return `
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} shrink-0" aria-hidden="true">
+        <defs>
+          <linearGradient id="citsSunGrad" x1="12" y1="8" x2="52" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FBBF24" />
+            <stop offset="100%" stop-color="#D97706" />
+          </linearGradient>
+          <linearGradient id="citsWaveGrad" x1="8" y1="42" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0C4A6E" />
+            <stop offset="100%" stop-color="#0369A1" />
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="#0F172A" />
+        <circle cx="32" cy="28" r="11" fill="url(#citsSunGrad)" />
+        <path d="M32 9V13M32 43V47M13 28H17M47 28H51M18.6 14.6L21.4 17.4M42.6 38.6L45.4 41.4M45.4 14.6L42.6 17.4M21.4 38.6L18.6 41.4" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M10 45C16.5 41.5 23.5 41.5 32 45C40.5 48.5 47.5 48.5 54 45V53H10V45Z" fill="url(#citsWaveGrad)" />
+        <path d="M12 45C18 42.2 24 42.2 32 45C40 47.8 46 47.8 52 45" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+    `;
+  }
+
+  function getInitials(name) {
+    return String(name || "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0].toUpperCase())
+      .join("");
+  }
 
   function fmtPriceFromGbp(gbp) {
     if (state.currency === "GBP") {
@@ -124,9 +158,45 @@
     if (closeBtn) closeBtn.focus();
   }
 
+  function renderTermsModal() {
+    if (!state.termsOpen) return "";
+    return `
+      <div id="terms-modal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-slate-800 rounded-3xl max-w-3xl w-full max-h-[85vh] overflow-hidden shadow-2xl border border-stone-200 flex flex-col">
+          <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+            <div>
+              <div class="font-editorial text-xl font-bold">Terms & Conditions</div>
+              <div class="text-xs text-stone-300">${DATA.settings.legalName} trading as ${DATA.settings.brandName}</div>
+            </div>
+            <button id="btn-close-terms" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
+              Close
+            </button>
+          </div>
+          <div class="p-6 overflow-y-auto space-y-4 text-xs sm:text-sm leading-relaxed">
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-950">
+              <strong>Company Details:</strong> ${DATA.settings.legalName} (Reg. No. ${DATA.settings.companyNumber}, VAT ${DATA.settings.vatNumber}). Registered Office: ${DATA.settings.registeredOffice}. Trading Address: ${DATA.settings.tradingAddress}.
+            </div>
+            ${(DATA.termsSections || []).map(sec => `
+              <div class="border-b border-stone-100 pb-3.5 space-y-1">
+                <h3 class="font-bold text-slate-900 text-sm">${sec.title}</h3>
+                <p class="text-slate-600 text-xs sm:text-sm">${sec.body}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (state.lightbox.open) closeLightbox();
+      if (state.termsOpen) {
+        state.termsOpen = false;
+        render();
+      }
+    }
     if (!state.lightbox.open) return;
-    if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") stepLightbox(-1);
     if (e.key === "ArrowRight") stepLightbox(1);
   });
@@ -170,61 +240,127 @@
     `;
   }
 
+  function renderTeamCard(member) {
+    const initials = getInitials(member.name);
+    const isUk = member.group === "UK Team";
+    return `
+      <article class="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm card-lift flex flex-col justify-between space-y-4">
+        <div class="space-y-3.5">
+          <div class="flex items-center gap-3.5">
+            <div class="relative w-16 h-16 rounded-2xl overflow-hidden shrink-0 ${isUk ? "bg-gradient-to-br from-sky-900 to-slate-900 text-amber-300" : "bg-gradient-to-br from-amber-600 to-amber-700 text-white"} flex items-center justify-center font-editorial font-bold text-lg shadow-sm border border-stone-200">
+              <span aria-hidden="true">${initials}</span>
+              ${member.photo ? `
+                <img
+                  src="${member.photo}"
+                  alt="${member.name} — ${member.role}"
+                  loading="lazy"
+                  class="absolute inset-0 w-full h-full object-cover object-center"
+                  onerror="this.remove();"
+                />
+              ` : ""}
+            </div>
+            <div class="min-w-0">
+              <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide ${isUk ? "bg-sky-50 text-sky-900 border border-sky-200/80" : "bg-amber-50 text-amber-900 border border-amber-200/80"}">
+                ${member.group}
+              </span>
+              <h3 class="font-editorial text-lg font-bold text-slate-900 mt-1 truncate">${member.name}</h3>
+              <div class="text-xs font-semibold text-sky-800">${member.role}</div>
+            </div>
+          </div>
+
+          <div class="text-[11px] font-medium text-slate-500 flex items-center gap-1.5">
+            <span>📍</span>
+            <span>${member.region}</span>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed border-t border-stone-100 pt-3">
+            ${member.bio}
+          </p>
+        </div>
+      </article>
+    `;
+  }
+
   function render() {
+    const activeRegionObj = (DATA.spainRegions || []).find(r => r.name === state.spainRegion) || DATA.spainRegions?.[0];
+
     const filteredHomes = DATA.homes.filter(h => {
       const park = DATA.parks.find(p => p.id === h.parkId);
       const matchCountry = state.country === "All" || (park && park.country === state.country);
+      const matchRegion = state.spainRegion === "All Regions" || (park && park.spainRegion === state.spainRegion);
       const matchType = state.homeType === "All" || h.type === state.homeType;
       const matchPrice = Number(h.priceGbp) <= Number(state.maxPriceGbp);
       const matchLicense = state.license === "All" || h.license === state.license;
-      return matchCountry && matchType && matchPrice && matchLicense;
+      return matchCountry && matchRegion && matchType && matchPrice && matchLicense;
     });
 
     const filteredParks = DATA.parks.filter(p => {
       const matchCountry = state.country === "All" || p.country === state.country;
+      const matchRegion = state.spainRegion === "All Regions" || p.spainRegion === state.spainRegion;
       const matchLicense = state.license === "All" || p.license === state.license;
-      return matchCountry && matchLicense;
+      return matchCountry && matchRegion && matchLicense;
     });
+
+    const allTeam = DATA.team || [];
+    const ukTeam = allTeam.filter(m => m.group === "UK Team");
+    const euTeam = allTeam.filter(m => m.group === "European Team");
 
     const comparedHomes = DATA.homes.filter(h => state.shortlist.includes(h.id)).slice(0, 3);
     const activePark = DATA.parks.find(p => p.id === state.selectedParkId) || DATA.parks[0];
     const activeHome = DATA.homes.find(h => h.id === state.selectedHomeId) || DATA.homes[0];
     const activePlot = getSelectedPlotObj();
-    const heroPhoto = DATA.parks[2]?.photos[0] || DATA.parks[0]?.photos[0];
+    const heroPhoto = DATA.parks[0]?.photos[0] || DATA.parks[2]?.photos[0];
+    const quoteOne = DATA.quotes?.[0];
+    const quoteTwo = DATA.quotes?.[1];
+    const rentInfo = DATA.groundRentDetails || {};
+    const travelInfo = DATA.travelHandHolding || {};
 
     app.innerHTML = `
       <div id="top-anchor"></div>
 
       <!-- Top Utility Bar -->
-      <div class="bg-slate-900 text-stone-300 text-xs">
+      <div class="bg-slate-900 text-stone-300 text-xs border-b border-slate-800">
         <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-4">
-            <span>UK Freephone: <strong class="text-white">${DATA.settings.freephone}</strong></span>
-            <span class="hidden sm:inline text-slate-600">•</span>
-            <span class="hidden sm:inline">${DATA.settings.showgroundHours}</span>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Freephone: <strong class="text-white">${DATA.settings.freephone}</strong></span>
+            <span class="text-slate-600">•</span>
+            <span>Intl: <strong class="text-white">${DATA.settings.internationalPhone}</strong></span>
+            <span class="hidden md:inline text-slate-600">•</span>
+            <span class="hidden md:inline">Mobile: <strong class="text-white">${DATA.settings.mobilePhone}</strong></span>
           </div>
-          <div class="text-amber-300 font-medium">Up to £150 viewing trip refund on qualifying new homes</div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span>${DATA.settings.openingHours}</span>
+            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/30 font-semibold">
+              ${DATA.settings.closureNotice}
+            </span>
+          </div>
         </div>
       </div>
 
-      <!-- Sticky Header -->
+      <!-- End of Season Sale & Under £30k Strip -->
+      <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-orange-400 text-slate-950 text-xs font-bold">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+          <span>${DATA.settings.saleBanner}</span>
+          <button id="btn-sale-enquiry" type="button" class="underline hover:no-underline font-extrabold">
+            Find Out More →
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Header with Logo & Navigation -->
       <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-sm">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <a href="#top-anchor" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 text-white flex items-center justify-center font-editorial font-bold text-lg shadow-sm">
-              ☀
-            </div>
+            ${brandLogoSvg("w-11 h-11 shadow-sm")}
             <div>
               <div class="font-editorial font-bold text-xl text-slate-900 tracking-tight leading-none">${DATA.settings.brandName}</div>
-              <div class="text-xs text-amber-700 font-medium mt-1">${DATA.settings.tagline}</div>
+              <div class="text-xs text-amber-700 font-semibold mt-1">${DATA.settings.tagline}</div>
             </div>
           </a>
 
-          <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <a href="#parks-section" class="hover:text-sky-900 transition">Parks</a>
-            <a href="#homes-section" class="hover:text-sky-900 transition">Mobile Homes</a>
-            <a href="#costs-section" class="hover:text-sky-900 transition">Ground Rents</a>
-            <a href="#faq-section" class="hover:text-sky-900 transition">FAQs</a>
+          <nav class="hidden xl:flex items-center gap-5 text-xs font-semibold text-slate-600">
+            ${(DATA.navLinks || []).map(link => `<a href="${link.href}" class="hover:text-sky-900 transition">${link.label}</a>`).join("")}
+            <button id="btn-open-terms-nav" type="button" class="hover:text-sky-900 transition font-semibold">Terms & Conditions</button>
           </nav>
 
           <div class="flex items-center gap-2.5">
@@ -239,7 +375,7 @@
         ${renderSelectionBar()}
       </header>
 
-      <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-12">
+      <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-14">
 
         <!-- Editorial Hero -->
         <section class="relative rounded-3xl overflow-hidden bg-slate-900 text-white shadow-xl">
@@ -247,18 +383,23 @@
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-sky-950/85 to-sky-900/60"></div>
 
           <div class="relative z-10 p-7 sm:p-12 max-w-3xl space-y-5">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold">
-              12-Month Residential Living in Southern Spain
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold">
+                12-Month Residential Living in Europe
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-500/20 border border-sky-300/30 text-sky-100 text-xs font-semibold">
+                ${DATA.settings.under30kBanner}
+              </span>
             </div>
             <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-white leading-tight">
               Your Year-Round Home Under the Mediterranean Sun
             </h1>
             <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
-              Compare 12-month residential parks in Mollina near Antequera and coastal Benidorm, customize your plot size, and view transparent turnkey pricing with transport, siting, and hook-up included.
+              Simple route to holiday home ownership or moving overseas—with a hand-holding service, UK showground viewings, English-speaking teams, no property taxes or solicitor fees on the home itself, and 0% payment plans on many properties.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="#parks-section" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold shadow-md transition">
-                Explore Parks
+                Explore Parks & Regions
               </a>
               <a href="#homes-section" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-sm font-semibold backdrop-blur-sm transition">
                 Browse Homes & Lodges
@@ -270,12 +411,24 @@
           </div>
         </section>
 
+        <!-- Inspiring Lifestyle Quote Banner -->
+        ${quoteOne ? `
+          <blockquote class="rounded-3xl bg-gradient-to-r from-amber-50 via-white to-sky-50/70 border border-amber-200/80 p-6 sm:p-8 text-center shadow-sm space-y-2">
+            <p class="font-editorial italic text-lg sm:text-2xl text-slate-900 max-w-3xl mx-auto leading-relaxed">
+              “${quoteOne.text}”
+            </p>
+            <footer class="text-xs font-bold uppercase tracking-wider text-amber-800">
+              — ${quoteOne.attribution}
+            </footer>
+          </blockquote>
+        ` : ""}
+
         <!-- Search & Filter Bar -->
         <section class="bg-white rounded-2xl border border-stone-200/90 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="font-editorial text-xl font-bold text-slate-900">Tailor Your Search</h2>
-              <p class="text-xs text-slate-500">Filter by location, home style, maximum guide budget, or license type</p>
+              <p class="text-xs text-slate-500">Filter by destination, Spanish region, home style, budget, or license type</p>
             </div>
             <div class="flex items-center gap-3">
               <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
@@ -289,9 +442,9 @@
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
             <label class="space-y-1.5">
-              <span class="text-xs font-semibold text-slate-600 block">Destination</span>
-              <select id="filter-country" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 bg-stone-50/70 focus:bg-white focus:border-sky-800 outline-none">
-                ${["All", "Spain"].map(c => `<option value="${c}" ${state.country === c ? "selected" : ""}>${c === "All" ? "All Destinations (Spain)" : c}</option>`).join("")}
+              <span class="text-xs font-semibold text-slate-600 block">Spanish Region</span>
+              <select id="filter-spain-region" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 bg-stone-50/70 focus:bg-white focus:border-sky-800 outline-none">
+                ${(DATA.spainRegions || []).map(r => `<option value="${r.name}" ${state.spainRegion === r.name ? "selected" : ""}>${r.countLabel}</option>`).join("")}
               </select>
             </label>
             <label class="space-y-1.5">
@@ -315,19 +468,25 @@
               </select>
             </label>
           </div>
+
+          ${activeRegionObj ? `
+            <div class="rounded-xl bg-sky-50/80 border border-sky-200/80 p-3.5 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-sky-950">${activeRegionObj.name}:</strong> ${activeRegionObj.note}
+            </div>
+          ` : ""}
         </section>
 
         <!-- Featured Parks -->
         <section id="parks-section" class="space-y-5">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Destinations</span>
-              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">Featured Residential Parks</h2>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Destinations & Spanish Regions</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">Featured Parks Across Spain</h2>
             </div>
             <p class="text-xs text-slate-500">Tap any park photo to open the full gallery</p>
           </div>
 
-          <div class="grid md:grid-cols-3 gap-6">
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             ${filteredParks.map(p => {
               const isSelected = p.id === state.selectedParkId;
               return `
@@ -336,19 +495,22 @@
                     <div class="relative aspect-[16/10] bg-stone-100 overflow-hidden cursor-pointer" data-open-park="${p.id}">
                       ${imgTag(p.photos[0], "w-full h-full object-cover object-center img-zoom")}
                       <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/75 backdrop-blur-sm text-white text-[11px] font-semibold">
-                        ${p.setting} • ${p.license}
+                        ${p.setting}
                       </div>
                       <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 text-slate-900 text-[11px] font-bold shadow-sm">
-                        📷 ${p.photos.length} Photos
+                        📷 ${p.photos.length}
                       </div>
                     </div>
 
-                    <div class="p-5 space-y-3">
-                      <div class="text-xs font-semibold text-sky-800">${p.region}</div>
-                      <h3 class="font-editorial text-xl font-bold text-slate-900">${p.name}</h3>
+                    <div class="p-4 space-y-2.5">
+                      <div class="text-[11px] font-semibold text-sky-800">${p.region}</div>
+                      <h3 class="font-editorial text-lg font-bold text-slate-900">${p.name}</h3>
                       <p class="text-xs text-slate-600 leading-relaxed">${p.summary}</p>
+                      <div class="text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200/70 rounded-lg px-2.5 py-1.5">
+                        ${p.subletting}
+                      </div>
 
-                      <ul class="space-y-1.5 pt-2 border-t border-stone-100 text-[11px] text-slate-600">
+                      <ul class="space-y-1 pt-2 border-t border-stone-100 text-[11px] text-slate-600">
                         ${(p.essentials || []).map(item => `
                           <li class="flex items-start gap-1.5">
                             <span class="text-amber-600 font-bold">•</span>
@@ -359,17 +521,17 @@
                     </div>
                   </div>
 
-                  <div class="px-5 pb-5 pt-3 border-t border-stone-100 bg-stone-50/60 space-y-3">
+                  <div class="px-4 pb-4 pt-3 border-t border-stone-100 bg-stone-50/60 space-y-2.5">
                     <div class="flex items-baseline justify-between">
                       <span class="text-xs text-slate-500">Ground rent from</span>
                       <span class="text-sm font-bold text-slate-900">${fmtEur(p.startingMonthlyEur)}<span class="text-xs font-normal text-slate-500">/mo</span></span>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                      <button data-pick-park="${p.id}" type="button" class="py-2 px-3 rounded-xl text-xs font-bold transition ${isSelected ? "bg-amber-600 text-white shadow-sm" : "bg-white hover:bg-stone-100 text-slate-800 border border-stone-300"}">
-                        ${isSelected ? "Selected Park ✓" : "Select Park"}
+                      <button data-pick-park="${p.id}" type="button" class="py-2 px-2.5 rounded-xl text-xs font-bold transition ${isSelected ? "bg-amber-600 text-white shadow-sm" : "bg-white hover:bg-stone-100 text-slate-800 border border-stone-300"}">
+                        ${isSelected ? "Selected ✓" : "Select Park"}
                       </button>
-                      <button data-open-park="${p.id}" type="button" class="py-2 px-3 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-semibold transition">
-                        View Gallery
+                      <button data-open-park="${p.id}" type="button" class="py-2 px-2.5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white text-xs font-semibold transition">
+                        Gallery
                       </button>
                     </div>
                   </div>
@@ -383,10 +545,10 @@
         <section id="homes-section" class="space-y-5">
           <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Turnkey Models</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Turnkey Models & 0% Finance</span>
               <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">Mobile Homes & Residential Lodges</h2>
             </div>
-            <p class="text-xs text-slate-500">Includes UK export transport, siting & utility connection</p>
+            <p class="text-xs text-slate-500">Includes export transport, siting & utility connection</p>
           </div>
 
           <div class="grid md:grid-cols-2 gap-6">
@@ -448,18 +610,198 @@
           </div>
         </section>
 
-        <!-- Ground Rents & Running Cost Overview -->
+        <!-- Personal Travel Hand-Holding Service -->
+        <section id="travel-service-section" class="bg-gradient-to-br from-sky-950 via-slate-900 to-sky-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="max-w-2xl space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-300 text-xs font-bold">
+                ${travelInfo.freeBadge || "FREE Service"} • Personal Travel Agent: ${travelInfo.agentName || "Julie"}
+              </span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-white">${travelInfo.title || "Personal Travel Hand-Holding Service"}</h2>
+              <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${travelInfo.description || ""}</p>
+            </div>
+            <button id="btn-travel-enquiry" type="button" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow transition">
+              Speak With Our Team
+            </button>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            ${(travelInfo.checklist || []).map(item => `
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 font-medium text-stone-100">
+                ✓ ${item}
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-300">
+            <div><strong class="text-amber-300">Direct Contact:</strong> ${travelInfo.contactLine || ""}</div>
+            <div class="text-stone-400">${travelInfo.travelAdvisory || ""}</div>
+          </div>
+        </section>
+
+        <!-- How Buying & Siting Works -->
+        <section id="how-it-works-section" class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Simple Route to Ownership</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">How Buying & Siting Works</h2>
+            </div>
+            <p class="text-xs text-slate-500">UK showground viewings • English-speaking teams • No property tax or solicitor fees on the home</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            ${(DATA.buyingSteps || []).map(item => `
+              <div class="rounded-2xl bg-stone-50/90 border border-stone-200/80 p-5 space-y-2.5">
+                <div class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-900 text-amber-300 font-bold text-xs shadow-sm">
+                  ${item.step}
+                </div>
+                <h3 class="font-editorial text-lg font-bold text-slate-900">${item.title}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">${item.detail}</p>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- Meet the UK & European Team -->
+        <section id="team-section" class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">People Behind Caravans in the Sun™</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">Meet Our UK & European Team</h2>
+              <p class="text-xs text-slate-500 mt-1">Dedicated specialists supporting you across the UK, Spain, Portugal, France, Italy, and Greece.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${[
+                { key: "All", label: `All Team (${allTeam.length})` },
+                { key: "UK Team", label: `UK Team (${ukTeam.length})` },
+                { key: "European Team", label: `European Team (${euTeam.length})` }
+              ].map(tab => `
+                <button data-team-tab="${tab.key}" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${state.teamFilter === tab.key ? "bg-sky-900 text-white shadow-sm" : "bg-white hover:bg-stone-100 text-slate-700 border border-stone-300"}">
+                  ${tab.label}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          ${(state.teamFilter === "All" || state.teamFilter === "UK Team") ? `
+            <div class="space-y-3">
+              <div class="flex items-center gap-2">
+                <h3 class="font-editorial text-xl font-bold text-slate-900">Meet the UK Team</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-900 text-xs font-bold">${ukTeam.length}</span>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${ukTeam.map(renderTeamCard).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          ${(state.teamFilter === "All" || state.teamFilter === "European Team") ? `
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center gap-2">
+                <h3 class="font-editorial text-xl font-bold text-slate-900">Meet the European Team</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">${euTeam.length}</span>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${euTeam.map(renderTeamCard).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </section>
+
+        <!-- Seasonal Buying & European Christmas Guides -->
+        <section id="guides-section" class="space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Lifestyle & Timing Insights</span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">Seasonal Buying & Holiday Traditions</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            ${(DATA.editorialGuides || []).map(guide => `
+              <article class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-7 shadow-sm space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-bold">
+                  ${guide.badge}
+                </span>
+                <h3 class="font-editorial text-xl font-bold text-slate-900">${guide.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${guide.summary}</p>
+                <ul class="space-y-1.5 pt-2 border-t border-stone-100 text-xs text-slate-700">
+                  ${(guide.points || []).map(pt => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-amber-600 font-bold">•</span>
+                      <span>${pt}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+
+        <!-- Real Customer Stories -->
+        <section id="stories-section" class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Resident Perspectives</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">Customer Stories & Life in the Sun</h2>
+            </div>
+            <p class="text-xs text-slate-500">What buyers value across Andalusia and the Costa Blanca</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            ${(DATA.customerStories || []).map(story => `
+              <article class="bg-white rounded-2xl border border-stone-200/90 p-6 shadow-sm card-lift flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                  <div class="inline-block px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200/80 text-[11px] font-bold">
+                    ★ ${story.highlight}
+                  </div>
+                  <p class="font-editorial italic text-sm sm:text-base text-slate-800 leading-relaxed">
+                    “${story.quote}”
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-stone-100">
+                  <div class="font-bold text-slate-900 text-sm">${story.name}</div>
+                  <div class="text-xs text-sky-800 font-medium">${story.location}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${story.home}</div>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+
+          ${quoteTwo ? `
+            <div class="rounded-2xl bg-sky-950 text-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+              <p class="font-editorial italic text-base sm:text-lg text-amber-100">
+                “${quoteTwo.text}”
+              </p>
+              <span class="text-xs uppercase tracking-wider font-bold text-amber-300">— ${quoteTwo.attribution}</span>
+            </div>
+          ` : ""}
+        </section>
+
+        <!-- Ground Rents, What It Covers & Interest-Free Plans -->
         <section id="costs-section" class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-6">
           <div class="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Transparent Park Fees</span>
-              <h2 class="font-editorial text-2xl font-bold text-slate-900 mt-0.5">Indicative Ground Rents & Plot Sizes</h2>
-              <p class="text-xs text-slate-500 mt-1">Select a plot tier below to include it in your viewing quote summary.</p>
+            <div class="max-w-2xl space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">What Your Annual Ground Rent Covers</span>
+              <h2 class="font-editorial text-2xl font-bold text-slate-900">Indicative Ground Rents, Services & Payment Plans</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${rentInfo.summary || ""}</p>
             </div>
             <div class="rounded-2xl bg-sky-50 border border-sky-200/80 px-4 py-3 text-xs">
               <div class="text-sky-900 font-semibold">One-off Handover Water Meter Fee</div>
               <div class="text-base font-bold text-sky-950 mt-0.5">${fmtEur(DATA.oneOffWaterMeterEur)}</div>
             </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs bg-stone-50/80 border border-stone-200/80 rounded-2xl p-4">
+            ${(rentInfo.facilities || []).map(item => `
+              <div class="flex items-start gap-2 text-slate-700">
+                <span class="text-amber-600 font-bold">✓</span>
+                <span>${item}</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="rounded-2xl bg-amber-50 border border-amber-200/90 p-4 text-xs sm:text-sm text-amber-950 font-medium">
+            <strong>Interest-Free Option:</strong> ${rentInfo.financeNote || ""}
           </div>
 
           <div class="overflow-x-auto rounded-2xl border border-stone-200">
@@ -494,7 +836,6 @@
             </table>
           </div>
 
-          <!-- First-Year Estimate Summary -->
           <div class="rounded-2xl bg-stone-900 text-white p-5 flex flex-wrap items-center justify-between gap-4">
             <div class="space-y-1">
               <div class="text-xs text-amber-300 font-semibold">Selected Plot Estimate (${activePlot.plotSize})</div>
@@ -511,7 +852,6 @@
 
         <!-- Shortlist & Enquiry Split Section -->
         <div class="grid lg:grid-cols-5 gap-6 items-start">
-          <!-- Shortlist Panel -->
           <section class="lg:col-span-2 bg-white rounded-3xl border border-stone-200/90 p-6 shadow-sm space-y-4">
             <div class="flex items-center justify-between">
               <h2 class="font-editorial text-xl font-bold text-slate-900">Your Shortlist (${comparedHomes.length})</h2>
@@ -535,12 +875,11 @@
             `}
           </section>
 
-          <!-- Enquiry / Viewing Form -->
           <section id="enquiry-section" class="lg:col-span-3 bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-5">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Personal Consultation</span>
               <h2 class="font-editorial text-2xl font-bold text-slate-900 mt-0.5">Book a Viewing Trip or Request a Callback</h2>
-              <p class="text-xs text-slate-500 mt-1">Speak directly with our UK & Spain team or schedule a park visit.</p>
+              <p class="text-xs text-slate-500 mt-1">Speak directly with our team on <strong>${DATA.settings.freephone}</strong> or schedule an appointment.</p>
             </div>
 
             <form id="enquiry-form" class="grid sm:grid-cols-2 gap-4 text-sm">
@@ -550,206 +889,4 @@
               </label>
               <label class="space-y-1">
                 <span class="text-xs font-semibold text-slate-700">Email Address</span>
-                <input required type="email" name="email" placeholder="you@example.com" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 focus:border-sky-800 outline-none" />
-              </label>
-              <label class="space-y-1">
-                <span class="text-xs font-semibold text-slate-700">Phone Number (Optional)</span>
-                <input name="phone" placeholder="+44 7..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 focus:border-sky-800 outline-none" />
-              </label>
-              <label class="space-y-1">
-                <span class="text-xs font-semibold text-slate-700">Preferred Appointment</span>
-                <select name="visitType" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 bg-stone-50 focus:bg-white focus:border-sky-800 outline-none">
-                  <option>In-Person Park Viewing Trip (Spain)</option>
-                  <option>UK Showground Visit (Open 7 Days)</option>
-                  <option>Video / Phone Consultation</option>
-                </select>
-              </label>
-              <label class="sm:col-span-2 space-y-1">
-                <span class="text-xs font-semibold text-slate-700">Selected Park, Home & Plot</span>
-                <input name="selectionSummary" readonly value="${activePark ? activePark.name : ""} • ${activeHome ? activeHome.name : ""} • ${getSelectedPlotLabel()}" class="w-full rounded-xl border border-amber-300 px-3.5 py-2.5 bg-amber-50/80 text-amber-950 font-medium text-xs" />
-              </label>
-              <button type="submit" class="sm:col-span-2 py-3 px-5 rounded-xl bg-sky-900 hover:bg-sky-800 text-white font-bold shadow-md transition">
-                Send Viewing & Quote Request
-              </button>
-            </form>
-            <div id="enquiry-confirmation" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-950 leading-relaxed"></div>
-          </section>
-        </div>
-
-        <!-- FAQ Accordion -->
-        <section id="faq-section" class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-sm space-y-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Buyer Guide</span>
-            <h2 class="font-editorial text-2xl font-bold text-slate-900 mt-0.5">Frequently Asked Questions</h2>
-          </div>
-          <div class="divide-y divide-stone-200 border-t border-b border-stone-200">
-            ${(DATA.faqs || []).map((faq, idx) => {
-              const isOpen = state.openFaqIndex === idx;
-              return `
-                <div class="py-4">
-                  <button data-faq-idx="${idx}" type="button" class="w-full flex items-center justify-between gap-4 text-left font-bold text-sm sm:text-base text-slate-900 hover:text-sky-900">
-                    <span>${faq.q}</span>
-                    <span class="text-amber-600 text-lg font-bold">${isOpen ? "−" : "+"}</span>
-                  </button>
-                  ${isOpen ? `<p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">${faq.a}</p>` : ""}
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </section>
-      </main>
-
-      <!-- Professional Brand Footer -->
-      <footer class="bg-slate-950 text-stone-300 mt-14 border-t border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 py-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 text-xs">
-          <div class="space-y-2.5">
-            <div class="font-editorial text-xl font-bold text-white">${DATA.settings.brandName}</div>
-            <p class="text-stone-400 leading-relaxed">
-              Helping buyers find 12-month residential mobile homes and lodges across Andalusia and the Costa Blanca with clear pricing and personal support.
-            </p>
-          </div>
-          <div class="space-y-2">
-            <div class="font-bold text-white uppercase tracking-wider">Contact Our Team</div>
-            <div>UK Freephone: <strong class="text-white">${DATA.settings.freephone}</strong></div>
-            <div>International: <strong class="text-white">${DATA.settings.internationalPhone}</strong></div>
-            <div>Mobile / WhatsApp: <strong class="text-white">${DATA.settings.mobilePhone}</strong></div>
-            <div>Email: <strong class="text-amber-300">${DATA.settings.email}</strong></div>
-          </div>
-          <div class="space-y-2">
-            <div class="font-bold text-white uppercase tracking-wider">UK Showground & Viewings</div>
-            <div>${DATA.settings.showgroundHours}</div>
-            <div class="text-stone-400 pt-1">
-              ${DATA.settings.rateNote}
-            </div>
-          </div>
-        </div>
-      </footer>
-    `;
-
-    const currBtn = document.getElementById("btn-currency");
-    if (currBtn) {
-      currBtn.onclick = () => {
-        state.currency = state.currency === "GBP" ? "EUR" : "GBP";
-        render();
-      };
-    }
-
-    const resetBtn = document.getElementById("btn-reset-filters");
-    if (resetBtn) {
-      resetBtn.onclick = () => {
-        state.country = "All";
-        state.homeType = "All";
-        state.maxPriceGbp = 200000;
-        state.license = "All";
-        render();
-      };
-    }
-
-    const fCountry = document.getElementById("filter-country");
-    const fType = document.getElementById("filter-type");
-    const fPrice = document.getElementById("filter-price");
-    const fLicense = document.getElementById("filter-license");
-
-    if (fCountry) fCountry.onchange = () => { state.country = fCountry.value; render(); };
-    if (fType) fType.onchange = () => { state.homeType = fType.value; render(); };
-    if (fPrice) fPrice.onchange = () => { state.maxPriceGbp = Number(fPrice.value); render(); };
-    if (fLicense) fLicense.onchange = () => { state.license = fLicense.value; render(); };
-
-    app.querySelectorAll("[data-pick-park]").forEach(btn => {
-      btn.onclick = () => {
-        state.selectedParkId = btn.dataset.pickPark || state.selectedParkId;
-        state.selectionBannerVisible = true;
-        render();
-      };
-    });
-
-    app.querySelectorAll("[data-open-park]").forEach(el => {
-      el.onclick = e => {
-        const parkId = el.dataset.openPark;
-        const park = DATA.parks.find(p => p.id === parkId);
-        if (park && park.photos) {
-          openLightbox(park.photos, 0, e.currentTarget);
-        }
-      };
-    });
-
-    app.querySelectorAll("[data-pick-home]").forEach(btn => {
-      btn.onclick = () => {
-        state.selectedHomeId = btn.dataset.pickHome || state.selectedHomeId;
-        state.selectionBannerVisible = true;
-        render();
-      };
-    });
-
-    app.querySelectorAll("[data-save-home]").forEach(btn => {
-      btn.onclick = () => {
-        const id = btn.dataset.saveHome;
-        if (!id) return;
-        if (state.shortlist.includes(id)) {
-          state.shortlist = state.shortlist.filter(x => x !== id);
-        } else if (state.shortlist.length < 3) {
-          state.shortlist.push(id);
-        }
-        render();
-      };
-    });
-
-    app.querySelectorAll("[data-open-home]").forEach(el => {
-      el.onclick = e => {
-        const homeId = el.dataset.openHome;
-        const home = DATA.homes.find(h => h.id === homeId);
-        if (home && home.photos) {
-          openLightbox(home.photos, 0, e.currentTarget);
-        }
-      };
-    });
-
-    app.querySelectorAll("[data-pick-plot-idx]").forEach(btn => {
-      btn.onclick = () => {
-        state.selectedPlotIndex = Number(btn.dataset.pickPlotIdx);
-        state.selectionBannerVisible = true;
-        render();
-      };
-    });
-
-    app.querySelectorAll("[data-faq-idx]").forEach(btn => {
-      btn.onclick = () => {
-        const idx = Number(btn.dataset.faqIdx);
-        state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
-        render();
-      };
-    });
-
-    const jumpEnquiry = () => document.getElementById("enquiry-section")?.scrollIntoView({ behavior: "smooth" });
-    const bookTop = document.getElementById("btn-book-top");
-    const jumpBtn = document.getElementById("btn-jump-enquiry");
-    const dismissBtn = document.getElementById("btn-dismiss-selection");
-
-    if (bookTop) bookTop.onclick = jumpEnquiry;
-    if (jumpBtn) jumpBtn.onclick = jumpEnquiry;
-    if (dismissBtn) {
-      dismissBtn.onclick = () => {
-        state.selectionBannerVisible = false;
-        render();
-      };
-    }
-
-    const form = document.getElementById("enquiry-form");
-    if (form) {
-      form.onsubmit = e => {
-        e.preventDefault();
-        const fd = new FormData(form);
-        const box = document.getElementById("enquiry-confirmation");
-        if (box) {
-          box.className = "rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs text-emerald-950 leading-relaxed";
-          box.innerHTML = `
-            <strong class="text-sm block mb-1">✓ Enquiry Received for ${fd.get("name")}</strong>
-            We have logged your <strong>${fd.get("visitType")}</strong> request for <strong>${fd.get("selectionSummary")}</strong> and will reply to <strong>${fd.get("email")}</strong>.
-          `;
-        }
-      };
-    }
-  }
-
-  render();
-})();
+                <input required type="email" name="email" placeholder="you@example.com" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 focus:border-sky-8
