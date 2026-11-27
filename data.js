@@ -12,6 +12,64 @@ window.CITS_DATA = {
     rateNote: "Indicative conversion rate (1 GBP ≈ 1.18 EUR / 1 EUR ≈ 0.85 GBP). Final park & home quotes are confirmed at booking."
   },
 
+  quotes: [
+    {
+      text: "Home isn't just four walls—it's waking up to warm light, unhurried mornings, and a place where life feels effortlessly yours.",
+      attribution: "Caravans in the Sun™ Philosophy"
+    },
+    {
+      text: "Trade grey skies and rushed routines for golden afternoons, neighborly walks, and twelve months of Mediterranean ease.",
+      attribution: "Living Year-Round in Southern Spain"
+    }
+  ],
+
+  buyingSteps: [
+    {
+      step: "01",
+      title: "Choose Your Park, Home & Plot",
+      detail: "Compare 12-month parks in Mollina (near Antequera) or coastal Benidorm, pick your mobile home or lodge, and match it to a plot size."
+    },
+    {
+      step: "02",
+      title: "Visit in Person or Online",
+      detail: "Book a guided viewing trip in Spain, visit the UK showground, or schedule a video walkthrough with transparent cost breakdowns."
+    },
+    {
+      step: "03",
+      title: "Export, Siting & Utility Hook-Up",
+      detail: "Your chosen home is transported, sited onto your plot, and connected to services, including the one-off €206.91 water meter fee at handover."
+    },
+    {
+      step: "04",
+      title: "Step Inside & Settle In",
+      detail: "Enjoy your turnkey home with clear ongoing ground rent tiers (€291–€560/mo indicative) and year-round park amenities."
+    }
+  ],
+
+  customerStories: [
+    {
+      name: "Graham & Denise H.",
+      location: "Saydo Park, Mollina (Andalusia)",
+      home: "Residential Mobile Home • 16m × 16m Plot",
+      quote: "Having a proper 12-month base in Andalusia changed our pace of life completely. We love being around an hour from Málaga Airport, enjoying the bowls green and pool, and knowing friends and family can visit whenever they like.",
+      highlight: "Year-round community & easy airport access"
+    },
+    {
+      name: "Claire & Tom P.",
+      location: "Saydo Manhattan, Mollina",
+      home: "Willerby Malton (2024)",
+      quote: "What stood out most was seeing the numbers clearly upfront—ground rent, optional extras, and the handover details—without guesswork. The quiet, residential atmosphere makes it feel like a true second home rather than a noisy holiday camp.",
+      highlight: "Peaceful atmosphere & transparent costs"
+    },
+    {
+      name: "Martin R.",
+      location: "Costa Blanca / Benidorm Area",
+      home: "Twin Residential Lodge",
+      quote: "Being close to the coast, cafés, and Alicante Airport makes spontaneous trips simple. Having bright living space and dependable four-season comfort means we never feel rushed to pack up for winter.",
+      highlight: "Coastal energy & four-season comfort"
+    }
+  ],
+
   groundRents: [
     {
       plotSize: "16m × 8m Mobile Home Plot",
@@ -60,14 +118,14 @@ window.CITS_DATA = {
       ],
       photos: [
         {
-          src: "./images/Saydo-Manhattan-Pool-1-150x150.jpg",
-          alt: "Swimming pool and leisure area at Saydo Manhattan in Mollina",
-          caption: "Pool & leisure atmosphere around Saydo Manhattan"
+          src: "./Saydo-Park-2024-118-scaled.jpg",
+          alt: "Sunlit residential park grounds in Mollina near Antequera",
+          caption: "Year-round residential living in Andalusia"
         },
         {
-          src: "./images/Manhattan-pool-150x150.jpg",
-          alt: "Poolside view at Saydo Manhattan",
-          caption: "Sunlit poolside relaxation in Andalusia"
+          src: "./Saydo-Park-2024-21-scaled.jpg",
+          alt: "Tree-lined avenues and outdoor living around Antequera and Mollina",
+          caption: "Peaceful plots with easy access to park facilities"
         }
       ]
     },
@@ -89,14 +147,14 @@ window.CITS_DATA = {
       ],
       photos: [
         {
-          src: "./images/antequera-saydo-park-14.jpg",
+          src: "./Saydo-Park-2024-21-scaled.jpg",
           alt: "Saydo Park grounds in Antequera and Mollina",
-          caption: "Landscaped avenues and relaxed Andalusian setting"
+          caption: "Established community atmosphere in Mollina"
         },
         {
-          src: "./images/Saydo-Park-2024-118-scaled.jpg",
-          alt: "Saydo Park view in Mollina",
-          caption: "Year-round residential living in southern Spain"
+          src: "./Saydo-Park-2024-118-scaled.jpg",
+          alt: "Saydo Park residential setting in southern Spain",
+          caption: "Sunny walkways and relaxed Andalusian living"
         }
       ]
     },
@@ -118,14 +176,14 @@ window.CITS_DATA = {
       ],
       photos: [
         {
-          src: "./images/benidorm-4-scaled.jpg",
+          src: "./benidorm-4-scaled.jpg",
           alt: "Coastal view in Benidorm on the Costa Blanca",
           caption: "Mediterranean sunshine and coastal energy"
         },
         {
-          src: "./images/Benidorm-Hi-Res-10-scaled.jpg",
+          src: "./Benidorm-Hi-Res-10-scaled.jpg",
           alt: "Benidorm resort and coastline scenery",
-          caption: "Easy access to beaches, dining, and transport"
+          caption: "Beaches, dining, and easy transport links"
         }
       ]
     }
@@ -156,12 +214,12 @@ window.CITS_DATA = {
       ],
       photos: [
         {
-          src: "./images/Saydo-Manhattan-Sited-Home-30-150x150.jpg",
-          alt: "Sited home view at Saydo Manhattan",
-          caption: "Sited home layout suited for Saydo Manhattan"
+          src: "./Benidorm-Hi-Res-2-scaled.jpg",
+          alt: "Bright European residential setting",
+          caption: "Designed for relaxed Mediterranean living"
         },
         {
-          src: "./images/benidorm-4-scaled.jpg",
+          src: "./benidorm-4-scaled.jpg",
           alt: "Outdoor sun lifestyle view",
           caption: "Indoor-outdoor living in warmer climates"
         }
@@ -191,14 +249,14 @@ window.CITS_DATA = {
       ],
       photos: [
         {
-          src: "./images/Saydo-Park-2024-14-scaled.jpg",
-          alt: "Residential setting in Mollina",
-          caption: "Generous proportions for longer stays"
+          src: "./Benidorm-Hi-Res-5-scaled.jpg",
+          alt: "Mediterranean residential view",
+          caption: "Spacious proportions for extended stays"
         },
         {
-          src: "./images/Benidorm-Hi-Res-2-scaled.jpg",
-          alt: "Sunny European living scene",
-          caption: "Bright interiors built for four-season living"
+          src: "./Benidorm-Hi-Res-10-scaled.jpg",
+          alt: "Sunny European coastline and resort view",
+          caption: "Built for year-round comfort and hosting"
         }
       ]
     }
@@ -216,6 +274,18 @@ window.CITS_DATA = {
     {
       q: "How do viewing trips and UK showground visits work?",
       a: "You can arrange a guided park viewing trip in advance (with up to £150 refunded if you buy a qualifying brand-new home, excluding resale homes), visit the UK showground, or book a video/phone consultation."
+    },
+    {
+      q: "Can I bring pets with me to the park?",
+      a: "Pets are welcome at Saydo Manhattan and Saydo Park subject to prior written park management permission and standard park rules so all residents can enjoy a clean, comfortable community."
+    },
+    {
+      q: "Do I need a car when staying in Mollina near Antequera?",
+      a: "While Antequera has rail links and the parks offer community amenities, having a car is strongly recommended in Andalusia so you can easily explore local markets, nearby golf courses, Málaga Airport (~50–55 mins), and the coast (~65 mins)."
+    },
+    {
+      q: "How are ongoing utility bills handled after handover?",
+      a: "After the one-off €206.91 water meter fee at handover, utilities such as water and electricity are metered, alongside local gas bottles where used, in addition to your monthly or annual plot ground rent."
     }
   ]
 };
