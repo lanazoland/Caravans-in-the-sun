@@ -12,13 +12,17 @@ window.CITS_DATA = {
     aftersalesPhone: "0800 644 4545 (option ‘4’)",
     aftersalesEmail: "aftersales@caravansinthesun.com",
     internationalPhone: "+44 1782 908070",
-    internationalFreephone: "+44 1782 908070",
     mobilePhone: "07939 123345",
     email: "sales@caravansinthesun.com",
     openingHours: "Mon–Fri: 9:30am–5:30pm | Sat–Sun: 8am–4pm",
     closureNotice: "Closed Saturday 28th November",
     saleBanner: "END OF SEASON SALE — Homes in the sun from under £30,000 in Italy, France, Spain & Greece, plus 0% finance options.",
     under30kBanner: "A Home in the Sun for Under £30,000! Italy, France, Spain or Greece — take your pick.",
+    heroPhoto: {
+      src: "./Saydo-Park-2024-118-scaled.jpg",
+      fallbackSrc: "./benidorm-4-scaled.jpg",
+      alt: "Sunlit Mediterranean residential park setting in Spain"
+    },
     eurPerGbp: 1.18,
     gbpPerEur: 0.85,
     rateNote: "Indicative conversion rate (1 GBP ≈ 1.18 EUR / 1 EUR ≈ 0.85 GBP). Final park & home quotes are confirmed at booking."
@@ -37,7 +41,7 @@ window.CITS_DATA = {
   spainRegions: [
     {
       name: "All Regions",
-      countLabel: "All",
+      countLabel: "All Regions",
       note: "Explore 12-month residential and holiday parks across Spain—from inland Andalusia and the Costa del Sol to the Costa Blanca, Costa del Azahar, Costa Brava, and Costa de la Luz."
     },
     {
@@ -91,7 +95,7 @@ window.CITS_DATA = {
       "Liaison with park staff & pre-visit video chat",
       "Travel paperwork & entry/testing checks"
     ],
-    travelAdvisory: "Travel and entry requirements change over time—always verify current rules on www.gov.uk and official authorities before travelling."
+    travelAdvisory: "Travel and entry rules can update over time—always verify current requirements on www.gov.uk before travelling."
   },
 
   editorialGuides: [
@@ -408,11 +412,13 @@ window.CITS_DATA = {
       photos: [
         {
           src: "./Saydo-Park-2024-118-scaled.jpg",
+          fallbackSrc: "./Saydo-Park-2024-21-scaled.jpg",
           alt: "Sunlit residential park grounds in Mollina near Antequera",
           caption: "Palm-lined streets, 256m² plots & panoramic countryside views"
         },
         {
           src: "./Saydo-Park-2024-21-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
           alt: "Tree-lined avenues and outdoor living around Antequera and Mollina",
           caption: "10 mins from Saydo Park • Open 12 months with Town Hall translator support"
         }
@@ -438,11 +444,13 @@ window.CITS_DATA = {
       photos: [
         {
           src: "./benidorm-4-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-10-scaled.jpg",
           alt: "Sunny Mediterranean coast and palm-lined scenery near Fuengirola on the Costa del Sol",
           caption: "20 mins from Málaga Airport & under 10 mins to the beach"
         },
         {
           src: "./Benidorm-Hi-Res-10-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
           alt: "Coastal resort views and warm Mediterranean sunshine",
           caption: "Easy access to beaches, dining, Mijas, and Granada"
         }
@@ -468,11 +476,13 @@ window.CITS_DATA = {
       photos: [
         {
           src: "./Saydo-Park-2024-21-scaled.jpg",
+          fallbackSrc: "./Saydo-Park-2024-118-scaled.jpg",
           alt: "Saydo Park grounds in Antequera and Mollina",
           caption: "Established community atmosphere in Mollina"
         },
         {
           src: "./Saydo-Park-2024-118-scaled.jpg",
+          fallbackSrc: "./Saydo-Park-2024-21-scaled.jpg",
           alt: "Saydo Park residential setting in southern Spain",
           caption: "Sunny walkways and relaxed Andalusian living"
         }
@@ -498,11 +508,13 @@ window.CITS_DATA = {
       photos: [
         {
           src: "./benidorm-4-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-10-scaled.jpg",
           alt: "Coastal view in Benidorm on the Costa Blanca",
           caption: "Mediterranean sunshine and coastal energy"
         },
         {
           src: "./Benidorm-Hi-Res-10-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
           alt: "Benidorm resort and coastline scenery",
           caption: "Beaches, dining, and easy transport links"
         }
@@ -536,11 +548,13 @@ window.CITS_DATA = {
       photos: [
         {
           src: "./Benidorm-Hi-Res-2-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
           alt: "Bright European residential setting",
           caption: "Designed for relaxed Mediterranean living"
         },
         {
           src: "./benidorm-4-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-10-scaled.jpg",
           alt: "Outdoor sun lifestyle view",
           caption: "Indoor-outdoor living in warmer climates"
         }
@@ -571,11 +585,13 @@ window.CITS_DATA = {
       photos: [
         {
           src: "./Benidorm-Hi-Res-5-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-10-scaled.jpg",
           alt: "Mediterranean residential view",
           caption: "Spacious proportions for extended stays"
         },
         {
           src: "./Benidorm-Hi-Res-10-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
           alt: "Sunny European coastline and resort view",
           caption: "Built for year-round comfort and hosting"
         }
@@ -625,43 +641,4 @@ window.CITS_DATA = {
       a: "The park is open 12 months of the year. Pets are allowed with written permission from the park and must be vaccinated, chipped, and spayed. All mobile home owners must get plot work plans approved by the park owner, and we can quote for decking areas, patios, car ports, and air conditioning."
     },
     {
-      q: "Do I have a 14-day cancellation right under Consumer Contracts Regulations 2013?",
-      a: "Where applicable under the Consumer Contracts Regulations 2013 (note that meeting a representative in person beforehand may affect these rights), cancellation notice must be given clearly within 14 days of Commencement Date for Services or receipt for a Home, with return commenced within 14 days at your return cost."
-    }
-  ],
-
-  termsSections: [
-    {
-      title: "1. Definitions",
-      body: "Charges, Commencement Date, Conditions, Contract Details, Credit Terms, Delivery, Delivery Site, Home, Manufacturer’s Warranty, New Home, Optional Extras, Park, Park Owners, Park Rules, Payment Terms, Pre-owned Home, Pre-sited Purchase, Off-site Purchase, Relocation, Services, and Specification carry the meanings set out in the Contract Details and Conditions."
-    },
-    {
-      title: "2. Our Contract with You",
-      body: "The Contract commences on the Commencement Date and sets out how Mobile Homes Abroad Limited trading as Caravans in the Sun provides the Home and/or Services, how either party may amend or end the Contract, and what to do if an issue arises."
-    },
-    {
-      title: "3. Information About Us & Contact",
-      body: "Mobile Homes Abroad Limited (registered in England & Wales, No. 05493730; VAT No. 92716860), trading as Caravans in the Sun. Registered office: Chartwell House, 4 St Paul’s Square, Burton-on-Trent, Staffordshire, DE14 2EF. Trading address: 584 Trentham Road, Blurton, Stoke-on-Trent, ST3 3DH. Tel: 0800 644 4546 | Email: sales@caravansinthesun.com. Written notices include emails."
-    },
-    {
-      title: "4. The Home (New, Pre-Owned & Optional Extras)",
-      body: "New Homes: Manufacturer’s Warranty transfers upon title passing (commencing when leaving the factory); damage or missing items must be reported in writing within 24 hours of key handover. Pre-owned Homes: sold without warranty; inspect/test appliances prior to purchase. Optional Extras: no company warranty or transit/breakdown cover provided. Specifications are approximate guides."
-    },
-    {
-      title: "5. The Park",
-      body: "Agreements regarding siting/connection by the Park, Park Rules, regional laws, and day-to-day Park upkeep or facilities sit with the Park / Park Owners under the Park Contract."
-    },
-    {
-      title: "6. Delivery, Siting & Connecting",
-      body: "Delivery dates are approximate. If delivery is delayed beyond 28 days after readiness due to missing instructions or site access, deemed delivery may occur on day 28 with storage/resale remedies. Where siting is not performed by us, the home must be sited straight and level, and gas safety and mains electrical connections must be certified by qualified/registered engineers. External transit damage requires photo evidence within 24 hours of delivery."
-    },
-    {
-      title: "7–9. Services, Risk & Retention of Title, Payment",
-      body: "Services are provided with reasonable care and skill. Risk passes upon delivery or siting completion; legal and equitable title remains with the company until all sums due are paid in full (during which the home may not be sold, encumbered, or occupied as a residence). Charges exclude VAT unless stated; overdue sums may accrue interest at 3% above Bank of England base rate."
-    },
-    {
-      title: "10–16. Cancellation, Termination, Liability, Force Majeure & Law",
-      body: "Cancellation rights under Consumer Contracts Regulations 2013 (where applicable and not excluded by prior in-person meetings) require clear notice within 14 days, with return commenced within 14 days at buyer’s cost. Liability is governed by English law and subject to statutory consumer rights, force majeure provisions, and the Privacy Policy."
-    }
-  ]
-};
+      q
