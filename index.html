@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Caravans in the Sun™ — Be at Home Anywhere</title>
+  <title>Caravans in the Sun™ — 12-Month Residential Parks, Mobile Homes & Lodges</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+            editorial: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
@@ -22,30 +22,25 @@
   </script>
   <style>
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #faf8f5;
-      color: #1e293b;
-    }
-    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
     .card-lift {
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
     .card-lift:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.14);
     }
     .img-zoom {
-      transition: transform 0.5s ease;
+      transition: transform 0.45s ease;
     }
     .group:hover .img-zoom {
       transform: scale(1.04);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-950">
   <div id="app"></div>
-  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Photo gallery viewer"></div>
+  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Photo Gallery"></div>
+
   <script src="./data.js"></script>
   <script src="./app.js"></script>
 </body>
