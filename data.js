@@ -641,4 +641,43 @@ window.CITS_DATA = {
       a: "The park is open 12 months of the year. Pets are allowed with written permission from the park and must be vaccinated, chipped, and spayed. All mobile home owners must get plot work plans approved by the park owner, and we can quote for decking areas, patios, car ports, and air conditioning."
     },
     {
-      q
+      q: "Do I have a 14-day cancellation right under Consumer Contracts Regulations 2013?",
+      a: "Where applicable under the Consumer Contracts Regulations 2013 (note that meeting a representative in person beforehand may affect these rights), cancellation notice must be given clearly within 14 days of Commencement Date for Services or receipt for a Home, with return commenced within 14 days at your return cost."
+    }
+  ],
+
+  termsSections: [
+    {
+      title: "1. Definitions",
+      body: "Charges, Commencement Date, Conditions, Contract Details, Credit Terms, Delivery, Delivery Site, Home, Manufacturer’s Warranty, New Home, Optional Extras, Park, Park Owners, Park Rules, Payment Terms, Pre-owned Home, Pre-sited Purchase, Off-site Purchase, Relocation, Services, and Specification carry the meanings set out in the Contract Details and Conditions."
+    },
+    {
+      title: "2. Our Contract with You",
+      body: "The Contract commences on the Commencement Date and sets out how Mobile Homes Abroad Limited trading as Caravans in the Sun provides the Home and/or Services, how either party may amend or end the Contract, and what to do if an issue arises."
+    },
+    {
+      title: "3. Information About Us & Contact",
+      body: "Mobile Homes Abroad Limited (registered in England & Wales, No. 05493730; VAT No. 92716860), trading as Caravans in the Sun. Registered office: Chartwell House, 4 St Paul’s Square, Burton-on-Trent, Staffordshire, DE14 2EF. Trading address: 584 Trentham Road, Blurton, Stoke-on-Trent, ST3 3DH. Tel: 0800 644 4546 | Email: sales@caravansinthesun.com. Written notices include emails."
+    },
+    {
+      title: "4. The Home (New, Pre-Owned & Optional Extras)",
+      body: "New Homes: Manufacturer’s Warranty transfers upon title passing (commencing when leaving the factory); damage or missing items must be reported in writing within 24 hours of key handover. Pre-owned Homes: sold without warranty; inspect/test appliances prior to purchase. Optional Extras: no company warranty or transit/breakdown cover provided. Specifications are approximate guides."
+    },
+    {
+      title: "5. The Park",
+      body: "Agreements regarding siting/connection by the Park, Park Rules, regional laws, and day-to-day Park upkeep or facilities sit with the Park / Park Owners under the Park Contract."
+    },
+    {
+      title: "6. Delivery, Siting & Connecting",
+      body: "Delivery dates are approximate. If delivery is delayed beyond 28 days after readiness due to missing instructions or site access, deemed delivery may occur on day 28 with storage/resale remedies. Where siting is not performed by us, the home must be sited straight and level, and gas safety and mains electrical connections must be certified by qualified/registered engineers. External transit damage requires photo evidence within 24 hours of delivery."
+    },
+    {
+      title: "7–9. Services, Risk & Retention of Title, Payment",
+      body: "Services are provided with reasonable care and skill. Risk passes upon delivery or siting completion; legal and equitable title remains with the company until all sums due are paid in full (during which the home may not be sold, encumbered, or occupied as a residence). Charges exclude VAT unless stated; overdue sums may accrue interest at 3% above Bank of England base rate."
+    },
+    {
+      title: "10–16. Cancellation, Termination, Liability, Force Majeure & Law",
+      body: "Cancellation rights under Consumer Contracts Regulations 2013 (where applicable and not excluded by prior in-person meetings) require clear notice within 14 days, with return commenced within 14 days at buyer’s cost. Liability is governed by English law and subject to statutory consumer rights, force majeure provisions, and the Privacy Policy."
+    }
+  ]
+};
