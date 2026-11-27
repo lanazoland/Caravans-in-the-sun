@@ -4,24 +4,48 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Caravans in the Sun™ — Be at Home Anywhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #fafaf9; color: #1e293b; }
-  header { background: #ffffff; border-bottom: 1px solid #e7e5e4; padding: 14px 16px; }
-  main { max-width: 1080px; margin: 0 auto; padding: 20px 16px; }
-  section { background: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; padding: 18px; margin-bottom: 20px; }
-  h1, h2, h3 { margin: 0 0 8px; color: #0f172a; }
-  p { margin: 0 0 10px; line-height: 1.5; }
-  button { background: #d97706; color: #ffffff; border: none; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
-  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e7e5e4; }
-  img { max-width: 100%; height: auto; border-radius: 10px; display: block; }
-</style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #faf8f5;
+      color: #1e293b;
+    }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+    .card-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.12);
+    }
+    .img-zoom {
+      transition: transform 0.5s ease;
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.04);
+    }
+  </style>
 </head>
-<body class="bg-stone-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-950">
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
   <div id="app"></div>
-  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Photo gallery lightbox"></div>
-
+  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Photo gallery viewer"></div>
   <script src="./data.js"></script>
   <script src="./app.js"></script>
 </body>
