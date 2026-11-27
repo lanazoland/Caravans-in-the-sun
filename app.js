@@ -28,7 +28,7 @@
   };
 
   function brandLogoSvg(sizeClass = "w-11 h-11") {
-    return (
+    return `
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} shrink-0" aria-hidden="true">
         <defs>
           <linearGradient id="citsSunGrad" x1="12" y1="8" x2="52" y2="44" gradientUnits="userSpaceOnUse">
@@ -46,7 +46,7 @@
         <path d="M10 45C16.5 41.5 23.5 41.5 32 45C40.5 48.5 47.5 48.5 54 45V53H10V45Z" fill="url(#citsWaveGrad)" />
         <path d="M12 45C18 42.2 24 42.2 32 45C40 47.8 46 47.8 52 45" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" />
       </svg>
-    );
+    `;
   }
 
   function getInitials(name) {
