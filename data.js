@@ -372,4 +372,347 @@ window.CITS_DATA = {
       location: "Costa Blanca / Benidorm Area",
       home: "Twin Residential Lodge",
       quote: "Being close to the coast, cafés, and Alicante Airport makes spontaneous trips simple. Having bright living space and dependable four-season comfort means we never feel rushed to pack up for winter.",
-      highlight: "Coastal energy & four-
+      highlight: "Coastal energy & four-season comfort"
+    },
+    {
+      name: "Paul & Janice W.",
+      location: "Fuengirola, Costa del Sol",
+      home: "Coastal Mobile Home • 12-Month Park",
+      quote: "Being twenty minutes from Málaga Airport and under ten minutes from the beach meant we were enjoying sunshine the very same afternoon we landed. Having a park where subletting is permitted also gave us great flexibility.",
+      highlight: "20 mins to Málaga Airport & beach access"
+    },
+    {
+      name: "David & Maureen K.",
+      location: "Saydo Manhattan, Near Antequera",
+      home: "256m² Plot • Hubert Street Area",
+      quote: "The 16m × 16m plot gives us room for sunshine, parking, and genuine privacy, and having free Town Hall translator help for paperwork and appointments took away the biggest worry of buying abroad.",
+      highlight: "Spacious 256m² plot & translator help"
+    },
+    {
+      name: "Fiona & Greg B.",
+      location: "UK Showground → Southern Spain",
+      home: "Part-Exchange & 0% Payment Plan",
+      quote: "Julie helped map out our viewing trip without any sales pressure, and the transparent payment structure made planning simple from day one. It felt like a real partnership rather than a pushy sales pitch.",
+      highlight: "Stress-free guidance & clear payment plan"
+    }
+  ],
+
+  groundRents: [
+    {
+      plotSize: "16m × 8m Mobile Home Plot",
+      monthlyEur: 291.00,
+      annualEur: 3495.00,
+      billingNote: "Payable monthly directly to park or annually (€3,495)"
+    },
+    {
+      plotSize: "16m × 16m (256m²) Mobile Home Plot",
+      monthlyEur: 417.00,
+      annualEur: 4995.00,
+      billingNote: "Payable monthly directly to park or annually (€4,995); generous 256m² plot"
+    },
+    {
+      plotSize: "16m × 16m Bungalow / Villa Plot",
+      monthlyEur: 545.00,
+      annualEur: 6545.00,
+      billingNote: "Payable monthly directly to park or annually (€6,545)"
+    },
+    {
+      plotSize: "16m × 21m Bungalow / Villa Plot",
+      monthlyEur: 560.00,
+      annualEur: 6725.40,
+      billingNote: "Payable monthly directly to park or annually (€6,725.40)"
+    }
+  ],
+
+  oneOffWaterMeterEur: 206.91,
+
+  parks: [
+    {
+      id: "saydo-manhattan",
+      name: "Saydo Manhattan",
+      country: "Spain",
+      region: "Mollina, near Antequera & Fuente de Piedra / Humilladero (Costa Del Sol)",
+      spainRegion: "Costa Del Sol",
+      setting: "Inland Residential",
+      license: "Open 12 Months of the Year",
+      subletting: "Friends & family welcome • No commercial subletting",
+      startingMonthlyEur: 291,
+      featured: true,
+      summary: "Designed by park owner Fernando with palm-lined streets, olive tree-rich plots (16m × 16m = 256m², including 8 exclusive Hubert Street plots), and panoramic views. A 10-minute drive from Saydo Park, with access to Saydo Park facilities, planned reception, restaurant & on-site vegetable agricultural area, large outdoor pool & pool bar, supermarket & independent shops, and a free local Town Hall translator for medical appointments & paperwork.",
+      essentials: [
+        "Airports & Rail: ~50–55 mins (~80km) to Málaga Airport; Málaga & Granada <1 hr (~65 mins), Seville ~75 mins; Antequera rail station & hourly bus to Antequera (2x daily bus to Málaga—car advised)",
+        "Coast, Golf & Outdoors: ~65 mins to nearest beach (~45 mins to Málaga beaches/El Chorro lake); ~15 mins to Antequera Golf Club (18-hole par 72); horse riding, cycling & walking nearby",
+        "Pets & Plot Work: Pets welcome with written park permission (must be vaccinated, chipped & spayed); plot work plans require park owner approval (decking, patios, car ports & AC quotes available)"
+      ],
+      photos: [
+        {
+          src: "./images/Saydo-Park-2024-118-scaled.jpg",
+          fallbackSrc: "./Saydo-Park-2024-118-scaled.jpg",
+          alt: "Sunlit residential park grounds in Mollina near Antequera",
+          caption: "Palm-lined streets, 256m² plots & panoramic countryside views"
+        },
+        {
+          src: "./images/Saydo-Park-2024-21-scaled.jpg",
+          fallbackSrc: "./Saydo-Park-2024-21-scaled.jpg",
+          alt: "Tree-lined avenues and outdoor living around Antequera and Mollina",
+          caption: "10 mins from Saydo Park • Open 12 months with Town Hall translator support"
+        }
+      ]
+    },
+    {
+      id: "fuengirola-costa-del-sol",
+      name: "Fuengirola (Costa del Sol)",
+      country: "Spain",
+      region: "Fuengirola, Málaga (Costa Del Sol)",
+      spainRegion: "Costa Del Sol",
+      setting: "Semi-Rural & Coastal",
+      license: "12-Month Residential",
+      subletting: "Pets allowed • Subletting permitted",
+      startingMonthlyEur: 291,
+      featured: true,
+      summary: "Open 12 months of the year in Málaga province on the Costa del Sol—just 20 mins from Málaga Airport and under 10 mins' drive from Fuengirola beach, with mountain and sea views and a 7km palm-lined promenade.",
+      essentials: [
+        "Access: ~20 mins to Málaga Airport; <10 mins drive to Fuengirola beach",
+        "On-Site & Local: Pool, bar/restaurant, shuttle bus, hiking, cycling & horse riding",
+        "Nearby: White village of Mijas (~10 mins), Málaga/Torremolinos rail & bus, Granada (<2 hrs)"
+      ],
+      photos: [
+        {
+          src: "./images/benidorm-4-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
+          alt: "Sunny Mediterranean coast and palm-lined scenery near Fuengirola on the Costa del Sol",
+          caption: "20 mins from Málaga Airport & under 10 mins to the beach"
+        },
+        {
+          src: "./images/Benidorm-Hi-Res-10-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-10-scaled.jpg",
+          alt: "Coastal resort views and warm Mediterranean sunshine",
+          caption: "Easy access to beaches, dining, Mijas, and Granada"
+        }
+      ]
+    },
+    {
+      id: "saydo-park",
+      name: "Saydo Park",
+      country: "Spain",
+      region: "Mollina, Antequera (Costa Del Sol / Andalusia)",
+      spainRegion: "Costa Del Sol",
+      setting: "Resort",
+      license: "12-Month Residential",
+      subletting: "No commercial subletting (friends & family welcome)",
+      startingMonthlyEur: 291,
+      featured: true,
+      summary: "Established sister residential park in Mollina with pool facilities, bowls green, restaurant & lounge bar, and a welcoming year-round community.",
+      essentials: [
+        "Airport: ~50–55 mins drive to Málaga Airport",
+        "On-Site: Pool, bowls green, bar/restaurant & community events",
+        "Pets: Welcome with prior written park management permission"
+      ],
+      photos: [
+        {
+          src: "./images/Saydo-Park-2024-21-scaled.jpg",
+          fallbackSrc: "./Saydo-Park-2024-21-scaled.jpg",
+          alt: "Saydo Park grounds in Antequera and Mollina",
+          caption: "Established community atmosphere in Mollina"
+        },
+        {
+          src: "./images/Saydo-Park-2024-118-scaled.jpg",
+          fallbackSrc: "./Saydo-Park-2024-118-scaled.jpg",
+          alt: "Saydo Park residential setting in southern Spain",
+          caption: "Sunny walkways and relaxed Andalusian living"
+        }
+      ]
+    },
+    {
+      id: "benidorm",
+      name: "Benidorm Costa Blanca",
+      country: "Spain",
+      region: "Benidorm, Alicante (Costa Blanca)",
+      spainRegion: "Costa Blanca",
+      setting: "Coastal",
+      license: "12-Month Residential",
+      subletting: "Check specific park terms",
+      startingMonthlyEur: 560,
+      featured: true,
+      summary: "Mediterranean coastal living near Alicante Airport (~45 mins drive), with beaches, promenades, dining, and leisure nearby.",
+      essentials: [
+        "Airport: ~45 mins drive to Alicante Airport",
+        "Lifestyle: Coastal beaches, cafes, shopping & year-round sun",
+        "Viewing Trips: Appointment required; up to £150 refund on qualifying new homes"
+      ],
+      photos: [
+        {
+          src: "./images/benidorm-4-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
+          alt: "Coastal view in Benidorm on the Costa Blanca",
+          caption: "Mediterranean sunshine and coastal energy"
+        },
+        {
+          src: "./images/Benidorm-Hi-Res-10-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-10-scaled.jpg",
+          alt: "Benidorm resort and coastline scenery",
+          caption: "Beaches, dining, and easy transport links"
+        }
+      ]
+    }
+  ],
+
+  homes: [
+    {
+      id: "willerby-malton-2024",
+      name: "Willerby Malton (2024)",
+      parkId: "saydo-manhattan",
+      type: "Mobile Home",
+      year: 2024,
+      dimensions: "38' × 12'",
+      bedrooms: 2,
+      bathrooms: 2,
+      license: "12-Month Residential",
+      priceGbp: 54995,
+      badge: "Residential Ready",
+      included: [
+        "Furnished mobile home sited & connected onto plot",
+        "UK export transport to park",
+        "Utility connection (water, waste, electric)"
+      ],
+      optionalExtras: [
+        "Sun decking & patios (plans approved by park owner)",
+        "Air conditioning & car ports",
+        "Part exchange considered on good-condition UK/EU caravans"
+      ],
+      photos: [
+        {
+          src: "./images/Benidorm-Hi-Res-2-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-2-scaled.jpg",
+          alt: "Bright European residential setting",
+          caption: "Designed for relaxed Mediterranean living"
+        },
+        {
+          src: "./images/benidorm-4-scaled.jpg",
+          fallbackSrc: "./benidorm-4-scaled.jpg",
+          alt: "Outdoor sun lifestyle view",
+          caption: "Indoor-outdoor living in warmer climates"
+        }
+      ]
+    },
+    {
+      id: "bespoke-lodge-2027",
+      name: "Twin Residential Lodge (2027)",
+      parkId: "saydo-manhattan",
+      type: "Lodge",
+      year: 2027,
+      dimensions: "40' × 20'",
+      bedrooms: 2,
+      bathrooms: 2,
+      license: "12-Month Residential",
+      priceGbp: 99950,
+      badge: "New Lodge",
+      included: [
+        "Furnished home sited & connected onto plot",
+        "UK export transport to park",
+        "Utility connection"
+      ],
+      optionalExtras: [
+        "Wrap-around decking & patios",
+        "Air conditioning & car ports",
+        "Part exchange considered on good-condition UK/EU caravans"
+      ],
+      photos: [
+        {
+          src: "./images/Benidorm-Hi-Res-5-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-5-scaled.jpg",
+          alt: "Mediterranean residential view",
+          caption: "Spacious proportions for extended stays"
+        },
+        {
+          src: "./images/Benidorm-Hi-Res-10-scaled.jpg",
+          fallbackSrc: "./Benidorm-Hi-Res-10-scaled.jpg",
+          alt: "Sunny European coastline and resort view",
+          caption: "Built for year-round comfort and hosting"
+        }
+      ]
+    }
+  ],
+
+  faqs: [
+    {
+      q: "Why should I buy a property from Mobile Homes Abroad Ltd / Caravans in the Sun?",
+      a: "We offer a UK & European export specialist service, quality camping and residential parks, a friendly visa advisory team, stress-free no-pressure sales, and no-obligation viewing trips."
+    },
+    {
+      q: "What does a viewing trip include?",
+      a: "Viewing the development at your leisure and touring the local area with a Team Representative."
+    },
+    {
+      q: "How much deposit is required, and do you offer part exchange or 0% finance?",
+      a: "For a plot reserve, a flexible deposit can secure the plot for a pre-agreed period before placing the home order, with terms tailored to your circumstances. Good-condition UK or EU based caravans and touring caravans may be considered in part exchange, and interest-free payment plans (from a 50% deposit over 36 interest-free monthly payments) are available on many properties."
+    },
+    {
+      q: "What is included in the price, and are there additional fees?",
+      a: "The price includes a furnished mobile home sited and connected onto your own plot. Additional fees include a one-off €206.91 charge payable upon handover for a new water meter, plus annual ground rent / service fees."
+    },
+    {
+      q: "What are the running costs at Saydo Manhattan?",
+      a: "Ground rent is payable monthly directly to the park (or annually): 16m × 8m mobile home plot €291.00/mo (€3,495/yr), 16m × 16m mobile home plot €417.00/mo (€4,995/yr), 16m × 16m bungalow/villa plot €545.00/mo (€6,545/yr), and 16m × 21m bungalow/villa plot €560.00/mo (€6,725.40/yr). Gas bottles (current local market cost), electricity (current local rate), and water (current local rate) are additional."
+    },
+    {
+      q: "What are the plot sizes, and what is Hubert Street?",
+      a: "Extensive tree-lined plots sized 16m × 16m = 256m²—ideal for any model in our range, sun terrace, car parking, and privacy—including Hubert Street with 8 exclusive plots."
+    },
+    {
+      q: "How long can I keep my mobile home on site, and can I sell or rent it?",
+      a: "You can keep your mobile home on site for as long as required, provided the condition of the home and plot are well maintained. We can advertise your mobile home for sale via our resale service. Friends and family are encouraged to visit, while commercial subletting is not permitted at Saydo Manhattan to maintain its peaceful residential ambience (parks permitting subletting are generally closer to the coastline)."
+    },
+    {
+      q: "What facilities are on-site and nearby, and will I need a car?",
+      a: "Saydo Manhattan features a planned reception and restaurant (with a planned vegetable agricultural area for the on-site restaurant), large outdoor pool and leisure/pool bar area, supermarket and smaller independent shops, shuttle access to Saydo Park facilities, and a free local Town Hall translator for medical appointments and paperwork. Nearby Mollina (10 mins from Saydo Park, near Fuente de Piedra & Humilladero) and Antequera (15 mins away) offer shops, bars, restaurants, chemist, bank/ATM, 4 weekly markets, golf, water sports, culture, and day trips to Málaga, Granada (~65 mins) and Seville (~75 mins). Having a car is advised as the park is inland and rural (hourly bus to Antequera, twice-daily bus to Málaga city)."
+    },
+    {
+      q: "How far are golf courses, beaches, and Málaga Airport, and what is the weather like?",
+      a: "Antequera Golf Club (18-hole par 72, over 6,000m) is 15–30 minutes away; Málaga beaches and El Chorro lake are around 45–65 minutes away; Málaga Airport is ~50–55 minutes (~80km) away. Andalusia has a warm Mediterranean climate at 450m–600m altitude: summers can reach up to 45°C, winters average around 15°C (occasionally near freezing overnight), and rain is most likely between October and May."
+    },
+    {
+      q: "Are pets allowed, how long is the site open, and can I do work on my plot?",
+      a: "The park is open 12 months of the year. Pets are allowed with written permission from the park and must be vaccinated, chipped, and spayed. All mobile home owners must get plot work plans approved by the park owner, and we can quote for decking areas, patios, car ports, and air conditioning."
+    },
+    {
+      q: "Do I have a 14-day cancellation right under Consumer Contracts Regulations 2013?",
+      a: "Where applicable under the Consumer Contracts Regulations 2013 (note that meeting a representative in person beforehand may affect these rights), cancellation notice must be given clearly within 14 days of Commencement Date for Services or receipt for a Home, with return commenced within 14 days at your return cost."
+    }
+  ],
+
+  termsSections: [
+    {
+      title: "1. Definitions",
+      body: "Charges, Commencement Date, Conditions, Contract Details, Credit Terms, Delivery, Delivery Site, Home, Manufacturer’s Warranty, New Home, Optional Extras, Park, Park Owners, Park Rules, Payment Terms, Pre-owned Home, Pre-sited Purchase, Off-site Purchase, Relocation, Services, and Specification carry the meanings set out in the Contract Details and Conditions."
+    },
+    {
+      title: "2. Our Contract with You",
+      body: "The Contract commences on the Commencement Date and sets out how Mobile Homes Abroad Limited trading as Caravans in the Sun provides the Home and/or Services, how either party may amend or end the Contract, and what to do if an issue arises."
+    },
+    {
+      title: "3. Information About Us & Contact",
+      body: "Mobile Homes Abroad Limited (registered in England & Wales, No. 05493730; VAT No. 92716860), trading as Caravans in the Sun. Registered office: Chartwell House, 4 St Paul’s Square, Burton-on-Trent, Staffordshire, DE14 2EF. Trading address: 584 Trentham Road, Blurton, Stoke-on-Trent, ST3 3DH. Tel: 0800 644 4546 | Email: sales@caravansinthesun.com. Written notices include emails."
+    },
+    {
+      title: "4. The Home (New, Pre-Owned & Optional Extras)",
+      body: "New Homes: Manufacturer’s Warranty transfers upon title passing (commencing when leaving the factory); damage or missing items must be reported in writing within 24 hours of key handover. Pre-owned Homes: sold without warranty; inspect/test appliances prior to purchase. Optional Extras: no company warranty or transit/breakdown cover provided. Specifications are approximate guides."
+    },
+    {
+      title: "5. The Park",
+      body: "Agreements regarding siting/connection by the Park, Park Rules, regional laws, and day-to-day Park upkeep or facilities sit with the Park / Park Owners under the Park Contract."
+    },
+    {
+      title: "6. Delivery, Siting & Connecting",
+      body: "Delivery dates are approximate. If delivery is delayed beyond 28 days after readiness due to missing instructions or site access, deemed delivery may occur on day 28 with storage/resale remedies. Where siting is not performed by us, the home must be sited straight and level, and gas safety and mains electrical connections must be certified by qualified/registered engineers. External transit damage requires photo evidence within 24 hours of delivery."
+    },
+    {
+      title: "7–9. Services, Risk & Retention of Title, Payment",
+      body: "Services are provided with reasonable care and skill. Risk passes upon delivery or siting completion; legal and equitable title remains with the company until all sums due are paid in full (during which the home may not be sold, encumbered, or occupied as a residence). Charges exclude VAT unless stated; overdue sums may accrue interest at 3% above Bank of England base rate."
+    },
+    {
+      title: "10–16. Cancellation, Termination, Liability, Force Majeure & Law",
+      body: "Cancellation rights under Consumer Contracts Regulations 2013 (where applicable and not excluded by prior in-person meetings) require clear notice within 14 days, with return commenced within 14 days at buyer’s cost. Liability is governed by English law and subject to statutory consumer rights, force majeure provisions, and the Privacy Policy."
+    }
+  ]
+};
