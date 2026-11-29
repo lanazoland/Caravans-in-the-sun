@@ -73,4 +73,93 @@
       color: #ffffff;
       padding: 10px 16px;
       border-radius: 12px;
-      font
+      font-size: 12px;
+      font-weight: 700;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    #app svg.cits-logo {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    #app svg.cits-logo-sm {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      min-height: 24px;
+      flex-shrink: 0;
+    }
+
+    .luxury-card {
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .luxury-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 36px -14px rgba(8, 47, 73, 0.16);
+    }
+
+    .photo-zoom {
+      transition: transform 0.45s ease;
+    }
+
+    .group:hover .photo-zoom {
+      transform: scale(1.04);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .luxury-card,
+      .photo-zoom,
+      .skip-link {
+        transition: none;
+      }
+
+      .luxury-card:hover,
+      .group:hover .photo-zoom {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-950">
+  <a href="#app" class="skip-link">Skip to main content</a>
+  <div id="app" role="main"></div>
+  <div id="lightbox" class="hidden" role="dialog" aria-modal="true" aria-label="Photo Gallery"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    (function ensureAppMounted() {
+      const appEl = document.getElementById("app");
+      if (appEl && appEl.innerHTML.trim() === "") {
+        appEl.innerHTML = `
+          <div class="max-w-xl mx-auto my-16 px-4">
+            <div class="bg-white border border-amber-200 rounded-3xl p-7 shadow-lg space-y-3">
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-950 text-xs font-bold">Caravans in the Sun™</span>
+              <h1 class="font-editorial text-2xl font-bold text-sky-950">Be at Home Anywhere</h1>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                12-month residential parks, mobile homes, and lodges across Spain and Europe. Make sure <code>data.js</code> and <code>app.js</code> are in the same folder as <code>index.html</code>, then press <code>Ctrl+F5</code> or <code>Cmd+Shift+R</code>.
+              </p>
+              <p class="text-xs font-semibold text-sky-900 pt-1">
+                Freephone: 0800 644 4546 • Email: sales@caravansinthesun.com
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    })();
+  </script>
+</body>
+</html>
